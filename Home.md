@@ -17,14 +17,14 @@ Once this solution has been successfully deployed you will have a resource group
 ## Getting Started 
 This solution will not have any environments configured after it is deployed. To create an environment you will need to browse to the web application that was created during the deployment. Perform the following to create an environment 
 
-1. Click the *Add New Envrionment* link 
+1. Click the *Add New Environment* link 
 2. Use the following tables as a guide to complete the form
 
     | Field Name | Description | 
     | ---------- | ----------- |
     | Friendly Name | This is a name you can use to quickly identify the environment. |
     | Id | The value for this field will depend on the type of environment being configured. If it is a CSP environment then it should the *AccountId* value for the reseller found in Partner Center. If it is an EA environment then it is should be the Azure AD tenant identifier associated with the EA. | 
-    | Environment Type | This should be set to **CSP** or **EA**. No other value is premitted. |
+    | Environment Type | This should be set to **CSP** or **EA**. No other value is permitted. |
     
     ### Azure AD Application Configurations
 
