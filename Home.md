@@ -11,8 +11,37 @@ Once this solution has been successfully deployed you will have a resource group
 - An instance of **Azure Functions** used to pull and process information from the Microsoft Graph and Partner Center APIs.
 - An instance of **Azure Cosmos DB** used to store all information processed upon successful execution of the function application. 
 - An instance of **Key Vault** used to store all sensitive information such as the application secrets. 
-- A **storage account** configured using LRS
+- A **storage account** used to enqueue object to trigger the execution of various operations within the Azure Function application.
 - A **web application** that is used to manage the creation and modification of environments
 
 ## Getting Started 
 This solution will not have any environments configured after it is deployed. To create an environment you will need to browse to the web application that was created during the deployment. Perform the following to create an environment 
+
+1. Click the *Add New Envrionment* link 
+2. Use the following tables as a guide to complete the form
+
+    | Field Name | Description | 
+    | ---------- | ----------- |
+    | Friendly Name | This is a name you can use to quickly identify the environment. |
+    | Id | The value for this field will depend on the type of environment being configured. If it is a CSP environment then it should the *AccountId* value for the reseller found in Partner Center. If it is an EA environment then it is should be the Azure AD tenant identifier associated with the EA. | 
+    | Environment Type | This should be set to **CSP** or **EA**. No other value is premitted. |
+    
+    ### Azure AD Application Configurations
+
+    | Field Name | Description | 
+    | ---------- | ----------- |
+    | Application Identifier | This is the Application ID value of the Azure AD application that you wish to use to access the required resources. Please note that this can be the same application used when deploying the solution. |
+    | Application Secret | This is the application secret associated with the application. Please note that this can be the same application secret you specified during deployment. |
+    | Service Address | This value should be configured to **https://graph.microsoft.com** |
+    | Tenant Identifier | This value should be configured to the Azure AD tenant identifier for the tenant where the application was created. |
+
+    ### Partner Center Configurations
+
+    | Field Name | Description | 
+    | ---------- | ----------- |
+    | Application Identifier | This should be the identifier of the application configured for Partner Center. You can obtain this information from the App Management section in Partner Center. |
+    | Application Secret | This should be a secret value associated with the Azure AD application. You can obtain this value from the App Management section in Partner Center. |
+    | Service Address | This value should be configured to **https://api.partnercenter.microsoft.com** unless the reseller you are connected is one of the sovereign clouds. |
+    | Tenant Identifier | This should be the **Account ID** value found in the App Management section of Partner Center. |
+
+3. Click the *Add* button to save the new environment    
