@@ -1,4 +1,4 @@
-Partner Smart Office is an open source solution that demonstrates how to aggregate physical and virtual information for a customer. Please note that this project is actively being developed. So, there will be significant modifications to core structure for a period of time. These changes could prevent you from being able to directly update to the latest version without redeploying the solution. 
+Partner Smart Office is an open source solution that demonstrates how to aggregate physical and virtual information for a customer. 
 
 ## Deploying
 It is recommended that you leverage the [deployment script](https://raw.githubusercontent.com/Microsoft/Partner-Smart-Office/master/scripts/Deploy-PartnerSmartOffice.ps1) to deploy this solution. This script will create and configure the required Azure AD application, and then it will deploy the solution using this [ARM template](https://raw.githubusercontent.com/Microsoft/Partner-Smart-Office/master/azuredeploy.json). If you have an existing Azure AD application and you know the appropriate values for the template parameters, then you can deploy the ARM template directly by clicking the _Deploy to Azure_ button found below 
