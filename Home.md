@@ -48,7 +48,7 @@ This solution will not have any environments configured after it is deployed. To
 
 ## Performance 
 
-If any environments configured for processing have a large number of customers or a large number of audit events, the *ProcessPartner* function can exceed the 5 (or 10) minute execution limit for Azure Functions on the consumption-based billing plan see the [functions scale](https://docs.microsoft.com/en-us/azure/azure-functions/functions-scale#consumption-plan) for more information. If you notice repeated attempts to process an environment with no successful finish or abnormal/early termination of the function execution, you may need to move the Azure Functions app to a new App Service Plan. Moving an App Service from a consumption plan to a regular App Service plan is currently not supported in the Azure portal, however, you can accomplish the move via PowerShell. 
+If any environments configured for processing have a large number of customers or a large number of audit events, the *ProcessPartner* function can exceed the 5 to 10 minute execution limit for Azure Functions on the consumption-based billing plan see the [functions scale](https://docs.microsoft.com/en-us/azure/azure-functions/functions-scale#consumption-plan) documentation for more information. If you notice repeated attempts to process an environment with no successful finish or abnormal/early termination of the function execution, you may need to move the Azure Functions app to a new App Service Plan. Moving an App Service from a consumption plan to a regular App Service plan is currently not supported in the Azure portal, however, you can accomplish the move via PowerShell. 
 
 ### Steps to move to a new App Service Plan
 
