@@ -45,3 +45,5 @@ This solution will not have any environments configured after it is deployed. To
     | Tenant Identifier | This should be the **Account ID** value found in the App Management section of Partner Center. |
 
 3. Click the *Add* button to save the new environment    
+
+## Performance 
