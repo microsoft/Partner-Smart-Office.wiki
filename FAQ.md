@@ -1,6 +1,7 @@
 * [How do I address the your account does not have access to this data error?](https://github.com/Microsoft/Partner-Smart-Office/wiki/FAQ#how-do-i-address-the-your-account-does-not-have-access-to-this-data-error)
 * [How do I fix AADSTS50011: The reply UR specified in the request does not match the reply URLs configured for the application?](https://github.com/Microsoft/Partner-Smart-Office/wiki/FAQ#how-do-i-fix-aadsts50011-the-reply-url-specified-in-the-request-does-not-match-the-reply-urls-configured-for-the-application)
-* Why do I receive an access denied message when attempting to access the portal?
+* What should I do if the Partner Smart Office Admins role is missing?
+* [Why do I receive an access denied message when attempting to access the portal?](https://github.com/Microsoft/Partner-Smart-Office/wiki/FAQ#why-do-i-receive-an-access-denied-message-when-attempting-to-access-the-portal)
 
 ### How do I address the your account does not have access to this data error? 
 
@@ -14,6 +15,39 @@ The Azure AD application being used for portal authentication does not have a va
 2. Click on **App registration** and choose **All apps** from the dropdown
 3. Click the application that was created for the web portal and then click settings
 4. Click **Reply URLs**, then add **http://<thewebapp>.azurewebsites.net/signin-oidc**, and click save. Be sure to add the appropriate URL.
+
+### What should I do if the Partner Smart Office Admins role is missing?
+
+The **Partner Smart Office Admins** role is used to authorize users access to the web portal that manages the environments. If this role is missing then no user will be able to manage the environments. Peform the following to add the missing role 
+
+1. Open an instance of PowerShell and install the Azure AD cmdlets by invoking the following cmdlet
+
+    ```powershell
+    # This step can be skipped if you already have this module installed 
+    Install-Module AzureAD
+    ```
+
+2. Execute the PowerShell cmdlets below
+
+    ```powershell
+    # When prompt you will need to enter credentials that have global admin privileges
+    Connect-AzureAD
+
+    $adminAppRole = [Microsoft.Open.AzureAD.Model.AppRole]@{
+        AllowedMemberTypes = @("User");
+        Description = "Administrative users the have the ability to perform all Smart Office operations."; 
+        DisplayName = "Partner Smart Office Admins";
+        IsEnabled = $true; 
+        Id = New-Guid; 
+        Value = "Admins";
+    }
+
+    # Note the following value can be found in the Azure management portal. Also, it should be a GUID with no trailing spaces.
+    $appId = Read-Host -Prompt "What is the application identifier for the application you would like to configure?"
+    $app = Get-AzureADApplication -Filter "AppId eq '$($appId)'"
+
+    Set-AzureADApplication -ObjectId $app.ObjectId -AppRoles @($adminAppRole)
+    ```
 
 ### Why do I receive an access denied message when attempting to access the portal?
 
