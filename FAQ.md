@@ -1,6 +1,6 @@
 * [How do I address the your account does not have access to this data error?](https://github.com/Microsoft/Partner-Smart-Office/wiki/FAQ#how-do-i-address-the-your-account-does-not-have-access-to-this-data-error)
 * [How do I fix AADSTS50011: The reply UR specified in the request does not match the reply URLs configured for the application?](https://github.com/Microsoft/Partner-Smart-Office/wiki/FAQ#how-do-i-fix-aadsts50011-the-reply-url-specified-in-the-request-does-not-match-the-reply-urls-configured-for-the-application)
-* What should I do if the Partner Smart Office Admins role is missing?
+* [What should I do if the Partner Smart Office Admins role is missing?](https://github.com/Microsoft/Partner-Smart-Office/wiki/FAQ#what-should-i-do-if-the-partner-smart-office-admins-role-is-missing)
 * [Why do I receive an access denied message when attempting to access the portal?](https://github.com/Microsoft/Partner-Smart-Office/wiki/FAQ#why-do-i-receive-an-access-denied-message-when-attempting-to-access-the-portal)
 
 ### How do I address the your account does not have access to this data error? 
