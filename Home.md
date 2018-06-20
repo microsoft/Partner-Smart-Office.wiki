@@ -15,7 +15,7 @@ Once this solution has been successfully deployed you will have a resource group
 - A **web application** that is used to manage the creation and modification of environments
 
 ## Getting Started 
-This solution will not have any environments configured after it is deployed. To create an environment you will need to browse to the web application that was created during the deployment. Perform the following to create an environment 
+This solution will not have any environments configured after it is deployed. To create an environment you will need to browse to the web application that was created during the deployment. If you encounter an access denied error when attempting to access then review [this question](https://github.com/Microsoft/Partner-Smart-Office/wiki/FAQ#why-do-i-receive-an-access-denied-message-when-attempting-to-access-the-portal) from the FAQ. Perform the following to create an environment 
 
 1. Click the *Add New Environment* link 
 2. Use the following tables as a guide to complete the form
